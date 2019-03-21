@@ -20,8 +20,20 @@ Default output file:
 ./dist/megaScript.js
 ```
 These can be configured in `./webpack.config.js`
+
+## Adding dependencies
+any files included using `import` in `bundleEntry.js` will be included in the output. 
+Additional functionality using the dependencies (i.e. wrapping a pose net pose or setting internal html) may be written directly into `bundleEntry.js`
+
 ## Background
 ### What is `webpack`?
 `webpack` is an `npm` module which can concatenate a (or several) javascript files with it's requirements into one self sufficient `js` script suitable for web.
 ### What does it do for `Asana`?
 As of writing, Asana is designed to be a react based single web page application, which does all it's heavy lifting and logic processing in the browser. In order to do that, we need to bring in a bunch of external and internal dependancies (Pose Net, Asana Wrap). `webpack` gathers them all together and hands them over to us in one combined script.
+
+## Development log
+### [Research](https://github.com/nomats/asanaApp/tree/webpack-spike)
+The [getting started documentation](https://webpack.js.org/guides/getting-started/) was a useful training exercise for getting to grips with webpack.
+**NOTE:** `module.exports` may not be mixed with `import`. This was solved from [this github post]( https://github.com/webpack/webpack/issues/4039
+https://stackoverflow.com/questions/47720354/how-can-i-fix-webpack-related-error-cannot-assign-to-read-only-property-export?rq=1)
+### Environment set-up
