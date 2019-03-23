@@ -23,7 +23,24 @@ In this example, the variable `wrapped` is defined using the `Pose` class from A
 * `.isMountainPose()` Returns a `boolean`, `true` if pose conforms to Mountain Yoga pose.
 
 # Contributor
+## Adding New Pose Detection Methods
+As of writing, new pose detection methods should be added to the `Pose` class in `./src/lib/posenetWrapper.js`. As this file grows it will be refactored into a more fit for large scale system.
 ## Private Methods
+#### `bodypart(bodypart)`
+Returns a bodypart object, based on the string `bodypart` 
+
+Example usage:
+```
+var leftWrist = bodypart('leftWrist')
+```
+##### `bodypart.position`
+Returns a hash with the x and y co-ordinate of the bodypart
+
+Example Usage
+```
+var leftWrist = bodypart('leftWrist').position // => {x: somenumber, y: somenumber}
+```
+
 #### `_isPointBetween(point,boundary)` 
 determines if `point` (single x or y co-ordinate) is between two points in array `boundary`.
 
