@@ -33,7 +33,7 @@ Example usage:
 ```
 var leftWrist = bodypart('leftWrist')
 ```
-##### `bodypart.position`
+##### `bodypart().position`
 Returns a hash with the x and y co-ordinate of the bodypart
 
 Example Usage
@@ -50,3 +50,40 @@ _isPointBetween(5,[3,7]) => true
 _isPointBetween(5,[7,3]) => true
 _isPointBetween(9,[3,7]) => false
 ```
+## Testing
+### Testing
+Examples of how to test new pose recognition functions can be seen in `./src/lib/posenetWrapper.test.js`. As of now this is very dis-organised and will be refactored over the next week, but writing tests in here for this weekend should be OK.
+### Gathering sample data
+An example of how to write/read sample data can be seen in `./spec/posenet_sample/neutral_pose_testing.js`. **Don't edit this file**, instead please create your own file for the pose you are gathering sample data for.
+
+As of writing, the process of gathering Posenet sample data to test is very manual and labor intensive. Run an html script like the following in your browser:
+
+```
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet"></script>
+
+
+<script type="text/javascript">
+
+var imageScaleFactor = 0.5;
+var outputStride = 16;
+var flipHorizontal = false;
+
+
+function runBoy(imageElement) {
+  posenet.load().then(function(net){
+    return net.estimateSinglePose(imageElement, imageScaleFactor, flipHorizontal, outputStride)
+  }).then(function(pose){
+    console.log(pose);
+  })
+}
+</script>
+
+<img src="YOUR URL HERE" id="sample" crossorigin="anonymous">
+<script type="text/javascript">
+  var firstGuy = document.getElementById('sample')
+  runBoy(firstGuy)
+</script>
+```
+
+Replace `YOUR URL HERE` with a suitable image url which links to the test data you want to turn into Posenet sample data. You can then grab the object from the browser console. **BE CAREFUL**, while you can copy and paste most of the details, you will have to make sure you don't copy any of the chrome contractions such as `{...}` by mistake. Like I said, it's annoyingly labour intensive but as of writing we haven't focused on making it easier.
