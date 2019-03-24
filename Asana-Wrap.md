@@ -55,6 +55,18 @@ const c6 = this._isStraight([this.bodypart("leftAnkle").position,
                                 this.bodypart("leftHip").position])
 ```
 
+#### `_isHorizontal(points)`
+Determines whether a series of points are parallel to the ground or not.
+**Notes:**
+* Analogous to _isStraight, but does NOT test for straightness.
+* Requires `points` to be an **array** of position objects.
+* Strictness is determined in `MathModels` default strictness parameter to be introduced soon.
+```
+_isHorizontal([{x: -1, y: 3},{x: 1,y: 3.1},{x: 3,y: 3.6},{x: 5,y: 3.3},
+     {x: 7, y:2.9}, {x: 9, y:2.8}]) => true
+```
+
+
 #### `_angle(edgePoint1, middlePoint, edgePoint2)`
 Returns the angle in degrees made by three points (position objects), **rounded to the nearest integer**.
 
