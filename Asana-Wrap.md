@@ -41,8 +41,14 @@ Example Usage
 var leftWrist = bodypart('leftWrist').position // => {x: somenumber, y: somenumber}
 ```
 
+#### `_isStraight(points)`
+Determines if `points` make a straight line or not.
+**NOTE:**
+* The `points` argument **must** be an array containing position objects of the form `{x: somenum, y:somenum}`
+* Strictness of determination is specified by the `margin` property in the `MathModels` unit. This will be introduced as a default variable in `_isStraight` at some point in the immanent future but for now bare in mind that determination of straightness may be stricter or looser than you are expecting.
+
 #### `_isPointBetween(point,boundary)` 
-determines if `point` (single x or y co-ordinate) is between two points in array `boundary`.
+Determines if `point` (single x or y co-ordinate) is between two points in array `boundary`.
 
 example usage:
 ```
