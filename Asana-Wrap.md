@@ -79,7 +79,7 @@ function runBoy(imageElement) {
 }
 </script>
 
-<img src="YOUR URL HERE" id="sample" crossorigin="anonymous">
+<img src="YOUR URL HERE" id="sample" crossorigin="anonymous" width="600px">
 <script type="text/javascript">
   var firstGuy = document.getElementById('sample')
   runBoy(firstGuy)
