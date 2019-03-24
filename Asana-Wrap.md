@@ -41,12 +41,12 @@ Example Usage
 var leftWrist = bodypart('leftWrist').position // => {x: somenumber, y: somenumber}
 ```
 
-#### `_isStraight(points)`
+#### `_isStraight(points, strictness)`
 Determines if `points` make a straight line or not.
 
 **NOTE:**
 * The `points` argument **must** be an array containing position objects of the form `{x: somenum, y:somenum}`
-* Strictness of determination is specified by the `margin` property in the `MathModels` unit. This will be introduced as a default variable in `_isStraight` at some point in the immanent future but for now bare in mind that determination of straightness may be stricter or looser than you are expecting.
+* Strictness indicates the margin of error acceptable in pixels.
 
 example usage: 
 ```
@@ -55,12 +55,12 @@ const c6 = this._isStraight([this.bodypart("leftAnkle").position,
                                 this.bodypart("leftHip").position])
 ```
 
-#### `_isHorizontal(points)`
+#### `_isHorizontal(points, strictness)`
 Determines whether a series of points are parallel to the ground or not.
 **Notes:**
 * Analogous to _isStraight, but does NOT test for straightness.
 * Requires `points` to be an **array** of position objects.
-* Strictness is determined in `MathModels` default strictness parameter to be introduced soon.
+* Strictness indicates the margin of error acceptable in pixels.
 ```
 _isHorizontal([{x: -1, y: 3},{x: 1,y: 3.1},{x: 3,y: 3.6},{x: 5,y: 3.3},
      {x: 7, y:2.9}, {x: 9, y:2.8}]) => true
