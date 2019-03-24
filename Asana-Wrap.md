@@ -55,6 +55,14 @@ const c6 = this._isStraight([this.bodypart("leftAnkle").position,
                                 this.bodypart("leftHip").position])
 ```
 
+#### `_angle(edgePoint1, middlePoint, edgePoint2)`
+Returns the angle in degrees made by three points (position objects), **rounded to the nearest integer**.
+
+example usage:
+```
+_angle({x: 12, y: 5},{x: 0, y: 0},{x: 12, y: 0}) => 23
+```
+
 #### `_isPointBetween(point,boundary)` 
 Determines if `point` (single x or y co-ordinate) is between two points in array `boundary`.
 
